@@ -1,0 +1,74 @@
+{
+ "forklifts": {
+  "limit": 0.262,
+  "weights": 2629861,
+  "training": 1862,
+  "validation": {
+   "pictures": 171,
+   "forklifts": 166,
+   "average_precision": 0.88,
+   "found": 0.8735,
+   "right_alarms": 0.8896
+  },
+  "test": {
+   "pictures": 287,
+   "forklifts": 269,
+   "average_precision": 0.9325,
+   "found": 0.9071,
+   "right_alarms": 0.8905
+  }
+ },
+ "version": "2026-12-26",
+ "gear": {
+  "weights": 2405698,
+  "training": {
+   "cameras": 9036,
+   "sites": 2429
+  },
+  "helmet": {
+   "limit": 0.75,
+   "sites": {
+    "people": 154,
+    "without": 17,
+    "auc": 0.9502,
+    "found": 0.9412,
+    "false_alarms": 0.0146,
+    "accuracy": 0.9805
+   },
+   "cameras": {
+    "people": 2644,
+    "without": 709,
+    "auc": 0.9871,
+    "found": 0.9704,
+    "false_alarms": 0.0822,
+    "accuracy": 0.9319
+   }
+  },
+  "vest": {
+   "limit": 0.25,
+   "sites": {
+    "people": 161,
+    "without": 56,
+    "auc": 0.9378,
+    "found": 0.9107,
+    "false_alarms": 0.0952,
+    "accuracy": 0.9068
+   }
+  }
+ },
+ "distance": {
+  "cameras": 40,
+  "situations": 6000,
+  "limit": 3.0,
+  "person_as_ruler": {
+   "mean_error": 2.26,
+   "found": 0.507,
+   "false_alarms": 0.059
+  },
+  "measured_floor": {
+   "mean_error": 0.61,
+   "found": 0.919,
+   "false_alarms": 0.13
+  }
+ }
+}

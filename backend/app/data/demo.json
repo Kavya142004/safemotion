@@ -1,0 +1,236 @@
+{
+ "cameras": {
+  "Loading dock": {
+   "helmet": false,
+   "vest": true,
+   "distance": 2.0,
+   "floor": {
+    "points": [
+     [
+      0.429,
+      0.833
+     ],
+     [
+      0.678,
+      0.796
+     ],
+     [
+      0.59,
+      0.689
+     ],
+     [
+      0.3875,
+      0.709
+     ]
+    ],
+    "width": 1.8,
+    "length": 2.0
+   },
+   "zones": [
+    {
+     "name": "Ramp",
+     "points": [
+      [
+       0.36,
+       0.7
+      ],
+      [
+       0.64,
+       0.69
+      ],
+      [
+       0.71,
+       0.79
+      ],
+      [
+       0.42,
+       0.83
+      ]
+     ]
+    }
+   ]
+  },
+  "Storage hall": {
+   "helmet": false,
+   "vest": true,
+   "distance": 3.0,
+   "zones": []
+  },
+  "Building site": {
+   "helmet": true,
+   "vest": true,
+   "distance": 3.0,
+   "zones": []
+  }
+ },
+ "incidents": [
+  {
+   "camera": "Loading dock",
+   "picture": "0-0.jpg",
+   "days": 0,
+   "hour": 9,
+   "action": null,
+   "closed": false,
+   "kind": "no_vest",
+   "detail": "Person without a safety vest",
+   "x": 0.4786,
+   "y": 0.8364
+  },
+  {
+   "camera": "Building site",
+   "picture": "1-0.jpg",
+   "days": 1,
+   "hour": 15,
+   "action": null,
+   "closed": false,
+   "kind": "no_vest",
+   "detail": "Person without a safety vest",
+   "x": 0.1195,
+   "y": 0.9891
+  },
+  {
+   "camera": "Building site",
+   "picture": "1-1.jpg",
+   "days": 1,
+   "hour": 15,
+   "action": null,
+   "closed": false,
+   "kind": "no_vest",
+   "detail": "Person without a safety vest",
+   "x": 0.5327000000000001,
+   "y": 0.956
+  },
+  {
+   "camera": "Loading dock",
+   "picture": "2-0.jpg",
+   "days": 2,
+   "hour": 14,
+   "action": "Talked to both people, they use the footpath now.",
+   "closed": false,
+   "kind": "near_forklift",
+   "detail": "Person 0.4 m away from a forklift",
+   "x": 0.7217,
+   "y": 1.0
+  },
+  {
+   "camera": "Storage hall",
+   "picture": "3-0.jpg",
+   "days": 3,
+   "hour": 11,
+   "action": null,
+   "closed": false,
+   "kind": "no_vest",
+   "detail": "Person without a safety vest",
+   "x": 0.23385,
+   "y": 1.0
+  },
+  {
+   "camera": "Storage hall",
+   "picture": "3-1.jpg",
+   "days": 3,
+   "hour": 11,
+   "action": null,
+   "closed": false,
+   "kind": "near_forklift",
+   "detail": "Person about 0.5 m away from a forklift",
+   "x": 0.23385,
+   "y": 1.0
+  },
+  {
+   "camera": "Building site",
+   "picture": "4-0.jpg",
+   "days": 6,
+   "hour": 14,
+   "action": "Helmets handed out at the gate.",
+   "closed": true,
+   "kind": "no_helmet",
+   "detail": "Person without a helmet",
+   "x": 0.91705,
+   "y": 0.8892
+  },
+  {
+   "camera": "Building site",
+   "picture": "4-1.jpg",
+   "days": 6,
+   "hour": 14,
+   "action": "Helmets handed out at the gate.",
+   "closed": true,
+   "kind": "no_vest",
+   "detail": "Person without a safety vest",
+   "x": 0.91705,
+   "y": 0.8892
+  },
+  {
+   "camera": "Loading dock",
+   "picture": "5-0.jpg",
+   "days": 9,
+   "hour": 14,
+   "action": "Visitor got a vest at the office.",
+   "closed": true,
+   "kind": "no_vest",
+   "detail": "Person without a safety vest",
+   "x": 0.56255,
+   "y": 0.8088
+  },
+  {
+   "camera": "Loading dock",
+   "picture": "5-1.jpg",
+   "days": 9,
+   "hour": 14,
+   "action": "Visitor got a vest at the office.",
+   "closed": true,
+   "kind": "no_entry",
+   "detail": "Person in the zone \u201cRamp\u201d",
+   "x": 0.56255,
+   "y": 0.8088
+  },
+  {
+   "camera": "Storage hall",
+   "picture": "6-0.jpg",
+   "days": 13,
+   "hour": 10,
+   "action": "Yellow line painted beside the shelf.",
+   "closed": true,
+   "kind": "no_vest",
+   "detail": "Person without a safety vest",
+   "x": 0.20220000000000002,
+   "y": 1.0
+  },
+  {
+   "camera": "Storage hall",
+   "picture": "6-1.jpg",
+   "days": 13,
+   "hour": 10,
+   "action": "Yellow line painted beside the shelf.",
+   "closed": true,
+   "kind": "near_forklift",
+   "detail": "Person about 0.8 m away from a forklift",
+   "x": 0.20220000000000002,
+   "y": 1.0
+  },
+  {
+   "camera": "Loading dock",
+   "picture": "7-0.jpg",
+   "days": 18,
+   "hour": 15,
+   "action": "Vests are now next to the door.",
+   "closed": true,
+   "kind": "no_vest",
+   "detail": "Person without a safety vest",
+   "x": 0.5742,
+   "y": 0.8033
+  },
+  {
+   "camera": "Loading dock",
+   "picture": "7-1.jpg",
+   "days": 18,
+   "hour": 15,
+   "action": "Vests are now next to the door.",
+   "closed": true,
+   "kind": "no_entry",
+   "detail": "Person in the zone \u201cRamp\u201d",
+   "x": 0.5742,
+   "y": 0.8033
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: safemotion
+      MYSQL_USER: safemotion
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?copy .env.example to .env first}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      # 127.0.0.1 and not localhost: during its first setup MySQL answers only on the socket.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u safemotion -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      retries: 30
+
+  app:
+    build: .
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      # "development" lets the login cookie work on http://localhost. Use production with HTTPS.
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: mysql://safemotion:${MYSQL_PASSWORD}@db:3306/safemotion
+      JWT_SECRET: ${JWT_SECRET:?copy .env.example to .env first}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Plays the example video like a real network camera: docker compose --profile camera up -d
+  # Then write rtsp://camera:8554/dock into the page of a camera.
+  camera:
+    image: bluenviron/mediamtx:1.15.6-ffmpeg
+    profiles: [camera]
+    volumes:
+      - ./frontend/public/example.webm:/example.webm:ro
+    environment:
+      MTX_PATHS_DOCK_RUNONINIT: >-
+        ffmpeg -loglevel error -re -stream_loop -1 -i /example.webm -c:v libx264 -preset ultrafast
+        -tune zerolatency -g 8 -f rtsp -rtsp_transport tcp rtsp://localhost:8554/dock
+      MTX_PATHS_DOCK_RUNONINITRESTART: "yes"
+
+  # HTTPS for phones and tablets in the same Wi-Fi: https://<IP address of this computer>:8409
+  https:
+    image: caddy:2-alpine
+    ports:
+      - "${HTTPS_PORT:-8409}:8443"
+    volumes:
+      - ./https/Caddyfile:/etc/caddy/Caddyfile:ro
+      - https_data:/data
+    depends_on:
+      - app
+
+volumes:
+  db_data:
+  https_data:
